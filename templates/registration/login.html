@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Entrar - PME Gestão{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center" style="min-height: 75vh;">
+    <div class="col-md-5 col-lg-4 d-flex align-items-center">
+        <div class="w-100">
+            <div class="text-center mb-4">
+                <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px; font-size: 1.8rem;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+                    </svg>
+                </div>
+                <h3 class="fw-bold text-dark">Bem-vindo de volta</h3>
+                <p class="text-muted">Inicie sessão para aceder ao sistema de gestão</p>
+            </div>
+
+            <div class="card border-0 shadow rounded-4">
+                <div class="card-body p-4">
+                    {% if form.errors %}
+                    <div class="alert alert-danger alert-dismissible fade show rounded-3" role="alert">
+                        <strong>Erro:</strong> Nome de utilizador ou palavra-passe incorretos.
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    {% endif %}
+
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label for="id_username" class="form-label fw-semibold">Utilizador</label>
+                            <input type="text" name="username" id="id_username" class="form-control form-control-lg rounded-3" placeholder="O seu nome de utilizador" required autofocus>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="id_password" class="form-label fw-semibold">Palavra-passe</label>
+                            <input type="password" name="password" id="id_password" class="form-control form-control-lg rounded-3" placeholder="A sua palavra-passe" required>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-3 fw-semibold">
+                                Entrar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <p class="text-center text-muted mt-4 small">
+                &copy; {% now "Y" %} PME Gestão &mdash; Sistema de Gestão Web
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Apagar Marcação - PME Gestão{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card shadow-sm border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">Confirmar Eliminação</h4>
+            </div>
+            <div class="card-body">
+                <p>Tem a certeza que deseja apagar a marcação de <strong>{{ object.client.name }}</strong> para o serviço <strong>{{ object.service.name }}</strong> agendada para <strong>{{ object.date_time|date:"d/m/Y H:i" }}</strong>?</p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Sim, apagar</button>
+                    <a href="{% url 'appointment_list' %}" class="btn btn-secondary">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

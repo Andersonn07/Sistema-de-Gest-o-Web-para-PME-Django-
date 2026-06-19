@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - PME Gestão{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Dashboard de Gestão</h2>
+    <div class="badge bg-primary fs-5 p-3 shadow-sm rounded-pill">
+        Faturação Prevista: <span class="fw-bold">{{ total_revenue }} €</span>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4 mb-4">
+        <div class="card text-center shadow-sm h-100 border-0 rounded-4">
+            <div class="card-body">
+                <h5 class="card-title text-muted fw-semibold">Total de Clientes</h5>
+                <h1 class="display-4 text-primary fw-bold">{{ total_clients }}</h1>
+                <a href="{% url 'client_list' %}" class="btn btn-outline-primary mt-3 rounded-pill px-4">Gerir Clientes</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card text-center shadow-sm h-100 border-0 rounded-4">
+            <div class="card-body">
+                <h5 class="card-title text-muted fw-semibold">Serviços Disponíveis</h5>
+                <h1 class="display-4 text-success fw-bold">{{ total_services }}</h1>
+                <a href="{% url 'service_list' %}" class="btn btn-outline-success mt-3 rounded-pill px-4">Gerir Serviços</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card text-center shadow-sm h-100 border-0 rounded-4">
+            <div class="card-body">
+                <h5 class="card-title text-muted fw-semibold">Marcações Futuras</h5>
+                <h1 class="display-4 text-warning fw-bold">{{ upcoming_appointments }}</h1>
+                <a href="{% url 'appointment_list' %}?future_only=true" class="btn btn-outline-warning mt-3 rounded-pill px-4">Ver Marcações</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6 mx-auto">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-body">
+                <h5 class="card-title text-center text-muted fw-semibold mb-4">Estado das Marcações</h5>
+                <canvas id="appointmentsChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const ctx = document.getElementById('appointmentsChart').getContext('2d');
+        const data = {{ chart_data|safe }};
+        
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Pendente', 'Confirmada', 'Cancelada'],
+                datasets: [{
+                    data: data,
+                    backgroundColor: [
+                        '#ffc107', // warning (Pendente)
+                        '#198754', // success (Confirmada)
+                        '#dc3545'  // danger (Cancelada)
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

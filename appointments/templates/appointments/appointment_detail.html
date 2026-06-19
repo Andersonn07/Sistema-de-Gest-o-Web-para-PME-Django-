@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalhes da Marcação - PME Gestão{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card shadow-sm">
+            <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">Detalhes da Marcação</h4>
+                <span class="badge {% if appointment.status == 'Confirmada' %}bg-success{% elif appointment.status == 'Cancelada' %}bg-danger{% else %}bg-warning text-dark{% endif %}">
+                    {{ appointment.status }}
+                </span>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-sm-4 text-muted">Data & Hora:</div>
+                    <div class="col-sm-8 fw-bold">{{ appointment.date_time|date:"d M Y, H:i" }}</div>
+                </div>
+                <hr>
+                <h5>Informação do Cliente</h5>
+                <div class="row mb-2">
+                    <div class="col-sm-4 text-muted">Nome:</div>
+                    <div class="col-sm-8">{{ appointment.client.name }}</div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-sm-4 text-muted">Email:</div>
+                    <div class="col-sm-8"><a href="mailto:{{ appointment.client.email }}">{{ appointment.client.email }}</a></div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-sm-4 text-muted">Telefone:</div>
+                    <div class="col-sm-8">{{ appointment.client.phone }}</div>
+                </div>
+                <hr>
+                <h5>Informação do Serviço</h5>
+                <div class="row mb-2">
+                    <div class="col-sm-4 text-muted">Serviço:</div>
+                    <div class="col-sm-8">{{ appointment.service.name }}</div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-sm-4 text-muted">Preço:</div>
+                    <div class="col-sm-8">{{ appointment.service.price }} €</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-sm-4 text-muted">Descrição:</div>
+                    <div class="col-sm-8">{{ appointment.service.description }}</div>
+                </div>
+                
+                <div class="mt-4 border-top pt-3 text-end">
+                    <a href="{% url 'appointment_list' %}" class="btn btn-secondary">Voltar</a>
+                    <a href="{% url 'appointment_update' appointment.pk %}" class="btn btn-primary">Editar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

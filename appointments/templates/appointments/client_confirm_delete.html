@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Apagar Cliente - PME Gestão{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card shadow-sm border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">Confirmar Eliminação</h4>
+            </div>
+            <div class="card-body">
+                <p>Tem a certeza que deseja apagar o cliente <strong>{{ object.name }}</strong>?</p>
+                <p class="text-danger small"><i class="bi bi-exclamation-triangle"></i> Atenção: Esta ação não pode ser desfeita e irá apagar todas as marcações associadas.</p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Sim, apagar</button>
+                    <a href="{% url 'client_list' %}" class="btn btn-secondary">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

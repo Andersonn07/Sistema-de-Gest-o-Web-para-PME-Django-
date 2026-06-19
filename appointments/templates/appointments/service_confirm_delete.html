@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Apagar Serviço - PME Gestão{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card shadow-sm border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">Confirmar Eliminação</h4>
+            </div>
+            <div class="card-body">
+                <p>Tem a certeza que deseja apagar o serviço <strong>{{ object.name }}</strong>?</p>
+                <p class="text-danger small">Atenção: Irá apagar também todas as marcações associadas a este serviço.</p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Sim, apagar</button>
+                    <a href="{% url 'service_list' %}" class="btn btn-secondary">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

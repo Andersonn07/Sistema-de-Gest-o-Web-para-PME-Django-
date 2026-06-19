@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ client.name }} - PME Gestão{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <a href="{% url 'client_list' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+        &larr; Voltar à Lista
+    </a>
+</div>
+
+<div class="row mb-4">
+    <div class="col-lg-4 mb-3">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body text-center py-4">
+                <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px; font-size: 2rem;">
+                    {{ client.name|make_list|first }}
+                </div>
+                <h4 class="fw-bold mb-1">{{ client.name }}</h4>
+                <p class="text-muted mb-2">{{ client.email }}</p>
+                <p class="text-muted mb-3">{{ client.phone }}</p>
+                <div class="d-flex gap-2 justify-content-center">
+                    <a href="{% url 'client_update' client.pk %}" class="btn btn-sm btn-outline-primary rounded-pill px-3">Editar</a>
+                    <a href="{% url 'client_delete' client.pk %}" class="btn btn-sm btn-outline-danger rounded-pill px-3">Apagar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 mb-3">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body text-center d-flex flex-column justify-content-center py-4">
+                <h6 class="text-muted fw-semibold">Total de Marcações</h6>
+                <h1 class="display-4 text-primary fw-bold">{{ client_appointments.count }}</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 mb-3">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body text-center d-flex flex-column justify-content-center py-4">
+                <h6 class="text-muted fw-semibold">Valor Total Gasto</h6>
+                <h1 class="display-4 text-success fw-bold">{{ total_spent }} €</h1>
+                <small class="text-muted">(Marcações Confirmadas)</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-header bg-white border-0 pt-4 pb-0 px-4">
+        <h5 class="fw-semibold">Histórico de Marcações</h5>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Data e Hora</th>
+                    <th>Serviço</th>
+                    <th>Preço</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appt in client_appointments %}
+                <tr>
+                    <td class="align-middle">{{ appt.date_time|date:"d/m/Y H:i" }}</td>
+                    <td class="align-middle">{{ appt.service.name }}</td>
+                    <td class="align-middle">{{ appt.service.price }} €</td>
+                    <td class="align-middle">
+                        {% if appt.status == 'Confirmada' %}
+                            <span class="badge bg-success rounded-pill">{{ appt.status }}</span>
+                        {% elif appt.status == 'Pendente' %}
+                            <span class="badge bg-warning text-dark rounded-pill">{{ appt.status }}</span>
+                        {% else %}
+                            <span class="badge bg-danger rounded-pill">{{ appt.status }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center py-4 text-muted">Este cliente ainda não tem marcações.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
